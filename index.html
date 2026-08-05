@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carson Feeders Inc. | Quality Beef Through Excellence in Performance</title>
+  <meta name="description"
+    content="Carson Feeders Inc. is a family-owned feedyard corporation in Carson, Southwest Iowa, producing safe, high-quality beef through excellence in cattle care and stewardship.">
+
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="CarsonFeeders" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="./styles.css">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+  <!-- Top Info Bar -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-bar-info">
+        <span><i data-lucide="map-pin" size="14"></i> 41556 Cottonwood Rd, Carson, IA 51525</span>
+        <!-- Bot-Protected Phone Number -->
+        <span class="bot-protected-phone" data-p1="712" data-p2="566" data-p3="2054"></span>
+      </div>
+      <div class="top-bar-info">
+        <span><i data-lucide="mail" size="14"></i> chris@carsonfeeders.com</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar (High-Res Logo is hidden initially, migrates up into top bar when scrolled) -->
+  <header class="navbar" id="navbar">
+    <div class="container">
+      <a href="#hero" class="brand-logo-only" id="navbar-logo">
+        <img src="./public/images/carson-feeders-logo.png" alt="Carson Feeders Logo">
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#facilities">Facilities</a></li>
+          <li><a href="#history">Our History</a></li>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-content">
+        <!-- Ultra High-Resolution Featured Hero Logo (Visible on initial view, migrates up on scroll) -->
+        <div class="hero-logo-wrapper" id="hero-logo-wrapper">
+          <img src="./public/images/carson-feeders-logo.png" alt="Carson Feeders Logo" class="hero-large-logo">
+        </div>
+
+        <div
+          style="display: flex; gap: 0.75rem; align-items: center; justify-content: center; margin-bottom: 1rem; flex-wrap: wrap;">
+          <span class="hero-tagline" style="margin-bottom:0;">Quality Beef Through Excellence in Performance</span>
+        </div>
+
+        <h1>Excellence in Cattle Care & Land Stewardship Since 1989</h1>
+        <p>Located in the rolling hills of southwest Iowa, Carson Feeders Inc. strives to produce safe, premium beef for
+          our families, neighbors, and the world while honoring the land, cattle, water, and team that God has entrusted
+          to us.</p>
+
+        <div class="hero-stats">
+          <div class="stat-card">
+            <div class="stat-number">2,500</div>
+            <div class="stat-label">Total Head Capacity</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">18</div>
+            <div class="stat-label">Specialized Pens</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">4,000</div>
+            <div class="stat-label">Permitted Head Capacity</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="years-stewardship-stat">35+</div>
+            <div class="stat-label">Years of Stewardship</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Mission Section -->
+  <section class="section section-bg-parchment" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-wrapper">
+          <img src="./public/images/dsc_0960.jpg" alt="Carson Feeders Cattle Feedyard">
+          <div class="about-badge-floating">
+            "Happy Cattle, Happy Customers"
+          </div>
+        </div>
+
+        <div>
+          <div class="section-subtitle">Our Purpose & Principles</div>
+          <h2 class="section-title">A Family Farm Built on Stewardship & Integrity</h2>
+          <p>Carson Feeders Inc. (CFI) is a family farm corporation operating in the lush, rolling hills of southwest
+            Iowa. We are committed to maximizing animal performance while keeping stress low and comfort high.</p>
+          <p>It is our core goal to be good stewards of the resources God has given us — land, cattle, water, and
+            employees. We value long-term, synergistic relationships with our cow/calf producer customers, order buyers,
+            and local farmers.</p>
+
+          <div class="values-list">
+            <div class="value-card">
+              <div class="value-icon"><i data-lucide="shield-check"></i></div>
+              <h4>Resource Stewardship</h4>
+              <p style="font-size:0.875rem; color: var(--text-muted); margin:0;">Protecting land, water, and livestock
+                for future generations.</p>
+            </div>
+            <div class="value-card">
+              <div class="value-icon"><i data-lucide="heart"></i></div>
+              <h4>Low-Stress Comfort</h4>
+              <p style="font-size:0.875rem; color: var(--text-muted); margin:0;">Dedicated care to keep cattle healthy,
+                comfortable, and thriving.</p>
+            </div>
+            <div class="value-card">
+              <div class="value-icon"><i data-lucide="users"></i></div>
+              <h4>Synergistic Partners</h4>
+              <p style="font-size:0.875rem; color: var(--text-muted); margin:0;">Partnering with cow/calf producers and
+                retained ownership clients.</p>
+            </div>
+            <div class="value-card">
+              <div class="value-icon"><i data-lucide="award"></i></div>
+              <h4>Excellence in Beef</h4>
+              <p style="font-size:0.875rem; color: var(--text-muted); margin:0;">Producing safe, high-grade beef for
+                families across the nation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Facilities & Operations Section -->
+  <section class="section section-bg-light" id="facilities">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-subtitle">Modern Feedyard Infrastructure</div>
+        <h2 class="section-title">Designed for Comfort & Optimal Gains</h2>
+        <p>Our feedyard features state-of-the-art handling facilities, environmental controls, and digital scale
+          monitoring to ensure maximum rate of gain and animal safety.</p>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="facilities-grid">
+        <div class="facility-card">
+          <div class="facility-icon"><i data-lucide="grid"></i></div>
+          <h3>18 Specialized Pens</h3>
+          <p>Varied pen sizes accommodating 60 to 250 head per group for custom feeding strategy.</p>
+        </div>
+
+        <div class="facility-card">
+          <div class="facility-icon"><i data-lucide="scale"></i></div>
+          <h3>Digital Scales & Data</h3>
+          <p>Precision electronic weight scale with electronic data transfer for accurate tracking.</p>
+        </div>
+
+        <div class="facility-card">
+          <div class="facility-icon"><i data-lucide="thermometer"></i></div>
+          <h3>Automated Cooling</h3>
+          <p>Advanced cattle cooling misting systems to keep animals comfortable in summer heat.</p>
+        </div>
+
+        <div class="facility-card">
+          <div class="facility-icon"><i data-lucide="cross"></i></div>
+          <h3>Modern Hospital</h3>
+          <p>Clean, modern health and hospital facilities for animal medical care.</p>
+        </div>
+
+        <div class="facility-card">
+          <div class="facility-icon"><i data-lucide="wind"></i></div>
+          <h3>Windbreaks & Mounds</h3>
+          <p>Designed with effective windbreaks, well-engineered mounds, and superior pen drainage.</p>
+        </div>
+
+        <div class="facility-card">
+          <div class="facility-icon"><i data-lucide="file-check-2"></i></div>
+          <h3>NPDES & DNR Permits</h3>
+          <p>Fully compliant with Iowa Department of Natural Resources environmental standards.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- History Section - Condensed Paragraph & Featured Auto-Scrolling Marquee -->
+  <section class="section section-bg-parchment" id="history">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-subtitle">Our Heritage & Story</div>
+        <h2 class="section-title">Over <span id="history-years-milestone">35</span> Years of Southwest Iowa History</h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="history-narrative-card">
+        <p class="history-paragraph">
+          CFI was incorporated in 1989. It was started at the present location where a 600 head feedlot had been
+          abandoned in the early 80's. The initial partners were Wendell Volkens, Aaron Vorthmann, and Jeff Clausen.
+          Over the years the feedlot has grown to its present size and has a plan and permit for up to 4000 head total
+          capacity. We have tried to improve through the years and continue to strive for excellence in all we do. We
+          have always had relationships with our customers, either through retained ownership of cow/calf producers or
+          partnering with order buyers or local farmers. We value these relationships and view them as synergistic to
+          our operation. Our hope is that one day the next generation of cattle feeders will find the place better than
+          what we started with.
+        </p>
+      </div>
+    </div>
+
+    <!-- Full-Width Slow-Scrolling Featured Photo Marquee (Hover-Only Captions) -->
+    <div class="history-marquee-fullwidth">
+      <div class="history-marquee-track" id="history-marquee-track">
+        <!-- Set 1 -->
+        <div class="history-photo-card gallery-item" data-index="0">
+          <img src="./public/images/tearing-down-barn-may-89.jpg" alt="Tearing Down Barn May 1989">
+          <div class="history-photo-caption">Tearing Down Barn (May '89)</div>
+        </div>
+
+        <div class="history-photo-card gallery-item" data-index="1">
+          <img src="./public/images/new-building-july-89.jpg" alt="New Building Construction July 1989">
+          <div class="history-photo-caption">New Shed Construction ('89)</div>
+        </div>
+
+        <div class="history-photo-card gallery-item" data-index="2">
+          <img src="./public/images/quansent-building.jpg" alt="Quonset Building Construction">
+          <div class="history-photo-caption">Early Quonset Building</div>
+        </div>
+
+        <div class="history-photo-card gallery-item" data-index="3">
+          <img src="./public/images/quansent-building-7.jpg" alt="Quonset Framing">
+          <div class="history-photo-caption">Quonset Roof Framing</div>
+        </div>
+
+        <div class="history-photo-card gallery-item" data-index="4">
+          <img src="./public/images/quansent.jpg" alt="Quonset Storage">
+          <div class="history-photo-caption">Quonset Storage Unit</div>
+        </div>
+
+        <div class="history-photo-card gallery-item" data-index="5">
+          <img src="./public/images/arron-jeff-working-new-calvs.jpg" alt="Aaron and Jeff Working Calves">
+          <div class="history-photo-caption">Working Calves (Early Days)</div>
+        </div>
+
+        <div class="history-photo-card gallery-item" data-index="6">
+          <img src="./public/images/early-shute.jpg" alt="Early Handling Chute">
+          <div class="history-photo-caption">Early Handling Chute</div>
+        </div>
+
+        <div class="history-photo-card gallery-item" data-index="7">
+          <img src="./public/images/dec-89.jpg" alt="Dec 1989 Feedyard">
+          <div class="history-photo-caption">First Feedyard Season (Dec '89)</div>
+        </div>
+
+        <div class="history-photo-card gallery-item" data-index="8">
+          <img src="./public/images/new-shed.jpg" alt="New Shed Addition">
+          <div class="history-photo-caption">Feedyard Shed Addition</div>
+        </div>
+
+        <div class="history-photo-card gallery-item" data-index="9">
+          <img src="./public/images/shop-building.jpg" alt="Main Shop Building">
+          <div class="history-photo-caption">Main Shop Building</div>
+        </div>
+
+        <div class="history-photo-card gallery-item" data-index="10">
+          <img src="./public/images/shop-building-2.jpg" alt="Shop Building Front">
+          <div class="history-photo-caption">Shop Facility View</div>
+        </div>
+
+        <div class="history-photo-card gallery-item" data-index="11">
+          <img src="./public/images/semi-pit-2.jpg" alt="Semi Grain Pit">
+          <div class="history-photo-caption">Semi Grain Commodity Pit</div>
+        </div>
+
+        <div class="history-photo-card gallery-item" data-index="12">
+          <img src="./public/images/pen-10-2.jpg" alt="Pen Bunks Construction">
+          <div class="history-photo-caption">Pen 10 Bunk Construction</div>
+        </div>
+
+        <div class="history-photo-card gallery-item" data-index="13">
+          <img src="./public/images/cfi-aerial2.jpg" alt="Historical Feedyard View">
+          <div class="history-photo-caption">Early Feedyard Overview</div>
+        </div>
+
+        <!-- Set 2 (Duplicated for seamless infinite loop) -->
+        <div class="history-photo-card gallery-item" data-index="0">
+          <img src="./public/images/tearing-down-barn-may-89.jpg" alt="Tearing Down Barn May 1989">
+          <div class="history-photo-caption">Tearing Down Barn (May '89)</div>
+        </div>
+
+        <div class="history-photo-card gallery-item" data-index="1">
+          <img src="./public/images/new-building-july-89.jpg" alt="New Building Construction July 1989">
+          <div class="history-photo-caption">New Shed Construction ('89)</div>
+        </div>
+
+        <div class="history-photo-card gallery-item" data-index="2">
+          <img src="./public/images/quansent-building.jpg" alt="Quonset Building Construction">
+          <div class="history-photo-caption">Early Quonset Building</div>
+        </div>
+
+        <div class="history-photo-card gallery-item" data-index="3">
+          <img src="./public/images/quansent-building-7.jpg" alt="Quonset Framing">
+          <div class="history-photo-caption">Quonset Roof Framing</div>
+        </div>
+
+        <div class="history-photo-card gallery-item" data-index="4">
+          <img src="./public/images/quansent.jpg" alt="Quonset Storage">
+          <div class="history-photo-caption">Quonset Storage Unit</div>
+        </div>
+
+        <div class="history-photo-card gallery-item" data-index="5">
+          <img src="./public/images/arron-jeff-working-new-calvs.jpg" alt="Aaron and Jeff Working Calves">
+          <div class="history-photo-caption">Working Calves (Early Days)</div>
+        </div>
+
+        <div class="history-photo-card gallery-item" data-index="6">
+          <img src="./public/images/early-shute.jpg" alt="Early Handling Chute">
+          <div class="history-photo-caption">Early Handling Chute</div>
+        </div>
+
+        <div class="history-photo-card gallery-item" data-index="7">
+          <img src="./public/images/dec-89.jpg" alt="Dec 1989 Feedyard">
+          <div class="history-photo-caption">First Feedyard Season (Dec '89)</div>
+        </div>
+
+        <div class="history-photo-card gallery-item" data-index="8">
+          <img src="./public/images/new-shed.jpg" alt="New Shed Addition">
+          <div class="history-photo-caption">Feedyard Shed Addition</div>
+        </div>
+
+        <div class="history-photo-card gallery-item" data-index="9">
+          <img src="./public/images/shop-building.jpg" alt="Main Shop Building">
+          <div class="history-photo-caption">Main Shop Building</div>
+        </div>
+
+        <div class="history-photo-card gallery-item" data-index="10">
+          <img src="./public/images/shop-building-2.jpg" alt="Shop Building Front">
+          <div class="history-photo-caption">Shop Facility View</div>
+        </div>
+
+        <div class="history-photo-card gallery-item" data-index="11">
+          <img src="./public/images/semi-pit-2.jpg" alt="Semi Grain Pit">
+          <div class="history-photo-caption">Semi Grain Commodity Pit</div>
+        </div>
+
+        <div class="history-photo-card gallery-item" data-index="12">
+          <img src="./public/images/pen-10-2.jpg" alt="Pen Bunks Construction">
+          <div class="history-photo-caption">Pen 10 Bunk Construction</div>
+        </div>
+
+        <div class="history-photo-card gallery-item" data-index="13">
+          <img src="./public/images/cfi-aerial2.jpg" alt="Historical Feedyard View">
+          <div class="history-photo-caption">Early Feedyard Overview</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Team Section - Full Team Picture Displayed Full-Width & Separated Executive Rows -->
+  <section class="section section-bg-light" id="team">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-subtitle">Dedicated Leadership & Operations</div>
+        <h2 class="section-title">Meet Our Team</h2>
+        <p>CFI's staff is second to none. Dedicated to our mission, they keep our animals comfortable by minimizing
+          stress and maximizing performance.</p>
+        <div class="section-divider"></div>
+      </div>
+
+      <!-- Full Team Picture Displayed Full-Width (No text overlay box) -->
+      <div class="team-full-photo-container gallery-item">
+        <img src="./public/images/IMG_7441.png" alt="Carson Feeders Full Team Picture">
+      </div>
+
+      <!-- Executive Leadership Row (Christine Clausen & Wendell Volkens) -->
+      <div class="team-exec-row">
+        <!-- Christine Clausen -->
+        <div class="team-card">
+          <img src="./public/images/img_4542.jpg" alt="Christine Clausen Cannon" class="team-avatar">
+          <div class="team-info">
+            <h3 class="team-name">Christine Clausen Cannon</h3>
+            <div class="team-role">President</div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">chris@carsonfeeders.com</p>
+          </div>
+        </div>
+
+        <!-- Wendell Volkens -->
+        <div class="team-card">
+          <img src="./public/images/wendell.png" alt="Wendell Volkens" class="team-avatar">
+          <div class="team-info">
+            <h3 class="team-name">Wendell Volkens</h3>
+            <div class="team-role">Vice President & Founder</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feedyard Operations & Cattle Health Row -->
+      <div class="team-ops-row">
+        <!-- Dustin Larison -->
+        <div class="team-card">
+          <img src="./public/images/img_4176.jpg" alt="Dustin Larison" class="team-avatar">
+          <div class="team-info">
+            <h3 class="team-name">Dustin Larison</h3>
+            <div class="team-role">Feedyard Operations</div>
+          </div>
+        </div>
+
+        <!-- Richie Volz -->
+        <div class="team-card">
+          <img src="./public/images/img_9113-e1580851717316.jpg" alt="Richie Volz" class="team-avatar">
+          <div class="team-info">
+            <h3 class="team-name">Richie Volz</h3>
+            <div class="team-role">Cattle Health</div>
+          </div>
+        </div>
+
+        <!-- Andy Hackett -->
+        <div class="team-card">
+          <img src="./public/images/img_0899-e1580851666899.jpg" alt="Andy Hackett" class="team-avatar">
+          <div class="team-info">
+            <h3 class="team-name">Andy Hackett</h3>
+            <div class="team-role">Cattle Health</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Width Aerial Drone Photo Spacer -->
+  <div class="aerial-photo-spacer" title="Carson Feeders Aerial View"></div>
+
+  <!-- Contact & Map Section -->
+  <section class="section section-bg-parchment" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-subtitle">Get in Touch</div>
+        <h2 class="section-title">Contact Carson Feeders</h2>
+        <p>We welcome your questions and visits to our feedyard in Carson, Iowa.</p>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info-box">
+          <div class="contact-card">
+            <div class="contact-icon"><i data-lucide="map-pin"></i></div>
+            <div>
+              <h4>Feedyard Location</h4>
+              <p>41556 Cottonwood Rd<br>Carson, Iowa 51525</p>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon"><i data-lucide="file-text"></i></div>
+            <div>
+              <h4>Billing Address</h4>
+              <p>2320 Birch Ave<br>Nodaway, IA 50857</p>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon"><i data-lucide="phone"></i></div>
+            <div>
+              <h4>Phone Number</h4>
+              <!-- Bot-Protected Phone Link -->
+              <p class="bot-protected-phone-link" data-p1="712" data-p2="566" data-p3="2054"></p>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon"><i data-lucide="mail"></i></div>
+            <div>
+              <h4>Direct Email</h4>
+              <p><a href="mailto:chris@carsonfeeders.com">chris@carsonfeeders.com</a></p>
+            </div>
+          </div>
+
+          <div class="map-container">
+            <iframe title="Carson Feeders Google Map Location"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2881.4735380953152!2d-95.39371868480362!3d41.24747201262048!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x87936427cdb59e17%3A0x8ddca7ca7c4d51b8!2sCarson%20Feeders!5e1!3m2!1sen!2sus!4v1568337461819!5m2!1sen!2sus"
+              allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--text-main);">Send a Message</h3>
+          <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">
+            Submitting this form opens your email program to send a message directly to
+            <strong>chris@carsonfeeders.com</strong>.
+          </p>
+
+          <form class="contact-form" action="mailto:chris@carsonfeeders.com" method="post" enctype="text/plain">
+            <div>
+              <label style="display:block; font-weight:600; margin-bottom:0.4rem; font-size:0.9rem;">Your Name *</label>
+              <input type="text" name="Name" class="form-input" placeholder="e.g. John Smith" required>
+            </div>
+
+            <div>
+              <label style="display:block; font-weight:600; margin-bottom:0.4rem; font-size:0.9rem;">Email Address
+                *</label>
+              <input type="email" name="Email" class="form-input" placeholder="john@example.com" required>
+            </div>
+
+            <div>
+              <label style="display:block; font-weight:600; margin-bottom:0.4rem; font-size:0.9rem;">Phone
+                Number</label>
+              <input type="tel" name="Phone" class="form-input" placeholder="(712) 555-0199">
+            </div>
+
+            <div>
+              <label style="display:block; font-weight:600; margin-bottom:0.4rem; font-size:0.9rem;">Message *</label>
+              <textarea name="Message" class="form-textarea" rows="4" placeholder="Type your message here..."
+                required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 0.5rem; width: 100%;">
+              <i data-lucide="send"></i> Send
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Lightbox Modal with Next / Prev Navigation Buttons -->
+  <div class="modal-lightbox" id="lightbox-modal">
+    <button class="lightbox-nav" id="modal-prev" aria-label="Previous photo">
+      <i data-lucide="chevron-left"></i>
+    </button>
+
+    <div class="lightbox-content">
+      <span class="lightbox-close" id="modal-close">&times;</span>
+      <img src="" alt="Enlarged view" class="lightbox-img" id="lightbox-img">
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+      <div class="lightbox-counter" id="lightbox-counter"></div>
+    </div>
+
+    <button class="lightbox-nav" id="modal-next" aria-label="Next photo">
+      <i data-lucide="chevron-right"></i>
+    </button>
+  </div>
+
+  <!-- Footer with Cute Peeking Cow Farewell Greeting -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Carson Feeders Inc.</h3>
+          <p>Family-owned cattle feedyard located in the rolling hills of southwest Iowa. Dedicated to quality beef
+            production, animal welfare, and land stewardship since 1989.</p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#facilities">Facilities</a></li>
+            <li><a href="#history">Our History</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Contact Info</h4>
+          <ul>
+            <li>Carson, IA 51525</li>
+            <!-- Bot-Protected Phone List Item -->
+            <li class="bot-protected-phone-item" data-p1="712" data-p2="566" data-p3="2054"></li>
+            <li>chris@carsonfeeders.com</li>
+          </ul>
+        </div>
+
+        <!-- 4th Column: Cute Peeking Cow Greeting -->
+        <div class="footer-brand footer-peeking-cow-card">
+
+          <div class="peeking-cow-container gallery-item">
+            <img src="./public/images/dsc01395.jpg" alt="Peeking Cow Greeting">
+          </div>
+
+          <div style="margin-top: 0.3rem;">
+            <span class="badge-eat-beef"><i data-lucide="award" size="14"></i> Eat Beef</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© <span id="year">2026</span> Carson Feeders Inc. All rights reserved.</div>
+        <div style="color: var(--accent-gold);">Quality Beef Through Excellence in Performance</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="./main.js"></script>
+</body>
+
+</html>
