@@ -33,7 +33,8 @@
         <span class="bot-protected-phone" data-p1="712" data-p2="566" data-p3="2054"></span>
       </div>
       <div class="top-bar-info">
-        <span><i data-lucide="mail" size="14"></i> chris@carsonfeeders.com</span>
+        <!-- Bot-Protected Email Address -->
+        <span class="bot-protected-email" data-e1="chris" data-e2="carsonfeeders.com"></span>
       </div>
     </div>
   </div>
@@ -391,15 +392,16 @@
         <img src="./public/images/IMG_7441.png" alt="Carson Feeders Full Team Picture">
       </div>
 
-      <!-- Executive Leadership Row (Christine Clausen & Wendell Volkens) -->
+      <!-- Executive Leadership Row (Christine Clausen Cannon & Wendell Volkens) -->
       <div class="team-exec-row">
-        <!-- Christine Clausen -->
+        <!-- Christine Clausen Cannon -->
         <div class="team-card">
           <img src="./public/images/img_4542.jpg" alt="Christine Clausen Cannon" class="team-avatar">
           <div class="team-info">
             <h3 class="team-name">Christine Clausen Cannon</h3>
             <div class="team-role">President</div>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">chris@carsonfeeders.com</p>
+            <!-- Bot-Protected Email Text -->
+            <p class="bot-protected-email-text" data-e1="chris" data-e2="carsonfeeders.com" style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;"></p>
           </div>
         </div>
 
@@ -481,7 +483,8 @@
             <div class="contact-icon"><i data-lucide="mail"></i></div>
             <div>
               <h4>Direct Email</h4>
-              <p><a href="mailto:chris@carsonfeeders.com">chris@carsonfeeders.com</a></p>
+              <!-- Bot-Protected Direct Email Link -->
+              <p class="bot-protected-email-link" data-e1="chris" data-e2="carsonfeeders.com"></p>
             </div>
           </div>
 
@@ -496,10 +499,13 @@
           <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--text-main);">Send a Message</h3>
           <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">
             Submitting this form opens your email program to send a message directly to
-            <strong>chris@carsonfeeders.com</strong>.
+            <span class="bot-protected-email-strong" data-e1="chris" data-e2="carsonfeeders.com"></span>.
           </p>
 
-          <form class="contact-form" action="mailto:chris@carsonfeeders.com" method="post" enctype="text/plain">
+          <form class="contact-form" id="contact-form" data-e1="chris" data-e2="carsonfeeders.com" method="post" enctype="text/plain">
+            <!-- Anti-Spam Honeypot Field (Hidden from real humans, traps automated form bots) -->
+            <input type="text" name="b_hp_check" id="hp-check" style="display:none !important;" tabindex="-1" autocomplete="off">
+
             <div>
               <label style="display:block; font-weight:600; margin-bottom:0.4rem; font-size:0.9rem;">Your Name *</label>
               <input type="text" name="Name" class="form-input" placeholder="e.g. John Smith" required>
@@ -577,13 +583,13 @@
             <li>Carson, IA 51525</li>
             <!-- Bot-Protected Phone List Item -->
             <li class="bot-protected-phone-item" data-p1="712" data-p2="566" data-p3="2054"></li>
-            <li>chris@carsonfeeders.com</li>
+            <!-- Bot-Protected Email List Item -->
+            <li class="bot-protected-email-item" data-e1="chris" data-e2="carsonfeeders.com"></li>
           </ul>
         </div>
 
         <!-- 4th Column: Cute Peeking Cow Greeting -->
         <div class="footer-brand footer-peeking-cow-card">
-
           <div class="peeking-cow-container gallery-item">
             <img src="./public/images/dsc01395.jpg" alt="Peeking Cow Greeting">
           </div>

@@ -1121,6 +1121,17 @@ footer {
 
 /* Responsive Media Queries */
 @media (max-width: 992px) {
+  .hero {
+    background-attachment: scroll;
+    background-position: center center;
+  }
+
+  .aerial-photo-spacer {
+    background-attachment: scroll;
+    background-position: center center;
+    height: 280px;
+  }
+
   .hero h1 {
     font-size: 2.75rem;
   }
@@ -1147,19 +1158,52 @@ footer {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
-
-  .aerial-photo-spacer {
-    height: 280px;
-  }
 }
 
 @media (max-width: 768px) {
+  .hero {
+    background-attachment: scroll;
+    background-position: center center;
+    background-size: cover;
+    padding: 4.5rem 0 3.5rem 0;
+    min-height: auto;
+  }
+
   .hero h1 {
-    font-size: 2.25rem;
+    font-size: 2rem;
+    line-height: 1.25;
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .hero-tagline {
+    font-size: 1.25rem;
   }
 
   .hero-large-logo {
     width: 170px;
+  }
+
+  .hero-stats {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .stat-card {
+    padding: 1rem 0.75rem;
+  }
+
+  .stat-number {
+    font-size: 1.75rem;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
   }
 
   .history-photo-card {
@@ -1205,5 +1249,33 @@ footer {
     flex-direction: column;
     gap: 1rem;
     text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 3.5rem 0 2.5rem 0;
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .stat-card {
+    padding: 0.85rem 0.5rem;
+  }
+
+  .stat-number {
+    font-size: 1.5rem;
+  }
+}
+
+/* Touch devices (iOS / Android) fix for background-attachment */
+@media (hover: none) and (pointer: coarse) {
+  .hero,
+  .aerial-photo-spacer {
+    background-attachment: scroll;
+    background-position: center center;
   }
 }

@@ -8,8 +8,10 @@ document.addEventListener('DOMContentLoaded', () => {
     lucide.createIcons();
   }
 
-  // 0. Bot Protection: Dynamically assemble phone numbers on client render
-  // Spam harvesting bots parsing raw HTML source code will NOT see any phone numbers or tel: links!
+  // 0. Bot & Spam Protection: Dynamically assemble phone numbers & emails on client render
+  // Spam harvesting bots parsing raw HTML source code will NOT see any phone numbers, email strings, or mailto: / tel: links!
+  
+  // Phone decoders
   document.querySelectorAll('.bot-protected-phone').forEach(el => {
     const p1 = el.dataset.p1, p2 = el.dataset.p2, p3 = el.dataset.p3;
     if (p1 && p2 && p3) {
@@ -31,7 +33,62 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Re-run Lucide icons for dynamically added phone icons
+  // Email decoders
+  document.querySelectorAll('.bot-protected-email').forEach(el => {
+    const e1 = el.dataset.e1, e2 = el.dataset.e2;
+    if (e1 && e2) {
+      el.innerHTML = `<i data-lucide="mail" size="14"></i> <a href="mailto:${e1}@${e2}" style="color:inherit;">${e1}@${e2}</a>`;
+    }
+  });
+
+  document.querySelectorAll('.bot-protected-email-link').forEach(el => {
+    const e1 = el.dataset.e1, e2 = el.dataset.e2;
+    if (e1 && e2) {
+      el.innerHTML = `<a href="mailto:${e1}@${e2}">${e1}@${e2}</a>`;
+    }
+  });
+
+  document.querySelectorAll('.bot-protected-email-item').forEach(el => {
+    const e1 = el.dataset.e1, e2 = el.dataset.e2;
+    if (e1 && e2) {
+      el.innerHTML = `<a href="mailto:${e1}@${e2}">${e1}@${e2}</a>`;
+    }
+  });
+
+  document.querySelectorAll('.bot-protected-email-text').forEach(el => {
+    const e1 = el.dataset.e1, e2 = el.dataset.e2;
+    if (e1 && e2) {
+      el.innerHTML = `${e1}@${e2}`;
+    }
+  });
+
+  document.querySelectorAll('.bot-protected-email-strong').forEach(el => {
+    const e1 = el.dataset.e1, e2 = el.dataset.e2;
+    if (e1 && e2) {
+      el.innerHTML = `<strong>${e1}@${e2}</strong>`;
+    }
+  });
+
+  // Contact form action dynamic assembly & Honeypot trap check
+  const contactForm = document.getElementById('contact-form');
+  if (contactForm) {
+    const e1 = contactForm.dataset.e1, e2 = contactForm.dataset.e2;
+    if (e1 && e2) {
+      contactForm.action = `mailto:${e1}@${e2}`;
+    }
+
+    contactForm.addEventListener('submit', (e) => {
+      const hpInput = document.getElementById('hp-check');
+      // If honeypot input is filled out, it's an automated spam bot! Block submission.
+      if (hpInput && hpInput.value !== '') {
+        e.preventDefault();
+        console.warn('Bot submission blocked via Honeypot trap.');
+        return false;
+      }
+    });
+  }
+
+  // Re-run Lucide icons for dynamically added phone/mail icons
   if (window.lucide) {
     lucide.createIcons();
   }
