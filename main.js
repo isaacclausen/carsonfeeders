@@ -8,31 +8,8 @@ document.addEventListener('DOMContentLoaded', () => {
     lucide.createIcons();
   }
 
-  // 0. Bot & Spam Protection: Dynamically assemble phone numbers on client render
-  // Spam harvesting bots parsing raw HTML source code will NOT see any phone numbers or tel: links!
+  // 0. Page load timestamp for form anti-spam timing check
   const pageLoadTime = Date.now();
-  
-  // Phone decoders
-  document.querySelectorAll('.bot-protected-phone').forEach(el => {
-    const p1 = el.dataset.p1, p2 = el.dataset.p2, p3 = el.dataset.p3;
-    if (p1 && p2 && p3) {
-      el.innerHTML = `<i data-lucide="phone" size="14"></i> <a href="tel:${p1}${p2}${p3}" style="color:inherit;">(${p1}) ${p2}-${p3}</a>`;
-    }
-  });
-
-  document.querySelectorAll('.bot-protected-phone-link').forEach(el => {
-    const p1 = el.dataset.p1, p2 = el.dataset.p2, p3 = el.dataset.p3;
-    if (p1 && p2 && p3) {
-      el.innerHTML = `<a href="tel:${p1}${p2}${p3}">(${p1}) ${p2}-${p3}</a>`;
-    }
-  });
-
-  document.querySelectorAll('.bot-protected-phone-item').forEach(el => {
-    const p1 = el.dataset.p1, p2 = el.dataset.p2, p3 = el.dataset.p3;
-    if (p1 && p2 && p3) {
-      el.innerHTML = `<a href="tel:${p1}${p2}${p3}">(${p1}) ${p2}-${p3}</a>`;
-    }
-  });
 
   // Contact form submission via Web3Forms with Honeypot, timing check, and hCaptcha validation
   const contactForm = document.getElementById('contact-form');
@@ -66,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const formData = new FormData(contactForm);
       const accessKey = formData.get('access_key');
       if (!accessKey || accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
-        showFormStatus('error', 'Contact form is not configured yet (missing Web3Forms access key). Please call (712) 566-2054.');
+        showFormStatus('error', 'Contact form is not configured yet (missing Web3Forms access key).');
         return;
       }
 
@@ -99,10 +76,10 @@ document.addEventListener('DOMContentLoaded', () => {
             window.hcaptcha.reset();
           }
         } else {
-          showFormStatus('error', result.message || 'Unable to send message right now. Please try again or call (712) 566-2054.');
+          showFormStatus('error', result.message || 'Unable to send message right now. Please try again later.');
         }
       } catch (err) {
-        showFormStatus('error', 'Network error while sending your message. Please try again or call (712) 566-2054.');
+        showFormStatus('error', 'Network error while sending your message. Please try again later.');
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
