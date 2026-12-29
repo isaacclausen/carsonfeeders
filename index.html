@@ -34,8 +34,9 @@
         <span class="bot-protected-phone" data-p1="712" data-p2="566" data-p3="2054"></span>
       </div>
       <div class="top-bar-info">
-        <!-- Bot-Protected Email Address -->
-        <span class="bot-protected-email" data-e1="chris" data-e2="carsonfeeders.com"></span>
+        <a href="#contact" style="color: inherit; display: inline-flex; align-items: center; gap: 0.4rem;">
+          <i data-lucide="mail" size="14"></i> Contact Us
+        </a>
       </div>
     </div>
   </div>
@@ -372,9 +373,6 @@
           <div class="team-info">
             <h3 class="team-name">Christine Clausen Cannon</h3>
             <div class="team-role">President</div>
-            <!-- Bot-Protected Email Text -->
-            <p class="bot-protected-email-text" data-e1="chris" data-e2="carsonfeeders.com"
-              style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;"></p>
           </div>
         </div>
 
@@ -464,9 +462,8 @@
           <div class="contact-card">
             <div class="contact-icon"><i data-lucide="mail"></i></div>
             <div>
-              <h4>Direct Email</h4>
-              <!-- Bot-Protected Direct Email Link -->
-              <p class="bot-protected-email-link" data-e1="chris" data-e2="carsonfeeders.com"></p>
+              <h4>Send a Message</h4>
+              <p><a href="#contact-form">Use our contact form</a></p>
             </div>
           </div>
 
@@ -480,41 +477,49 @@
         <div class="contact-form-card">
           <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--text-main);">Send a Message</h3>
           <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">
-            Submitting this form opens your email program to send a message directly to
-            <span class="bot-protected-email-strong" data-e1="chris" data-e2="carsonfeeders.com"></span>.
+            Have a question or want to schedule a visit? Fill out the form below and our team will get back to you.
           </p>
 
-          <form class="contact-form" id="contact-form" data-e1="chris" data-e2="carsonfeeders.com" method="post"
-            enctype="text/plain">
+          <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+            <!-- Web3Forms Configuration: Replace YOUR_WEB3FORMS_ACCESS_KEY with your key from https://web3forms.com -->
+            <input type="hidden" name="access_key" value="e1f3c21d-343a-467a-9929-d1e8a9294104">
+            <input type="hidden" name="subject" value="New Contact Message from CarsonFeeders.com">
+            <input type="hidden" name="from_name" value="Carson Feeders Website">
+
             <!-- Anti-Spam Honeypot Field (Hidden from real humans, traps automated form bots) -->
-            <input type="text" name="b_hp_check" id="hp-check" style="display:none !important;" tabindex="-1"
+            <input type="checkbox" name="botcheck" id="hp-check" style="display:none !important;" tabindex="-1"
               autocomplete="off">
 
             <div>
-              <label style="display:block; font-weight:600; margin-bottom:0.4rem; font-size:0.9rem;">Your Name *</label>
-              <input type="text" name="Name" class="form-input" placeholder="e.g. John Smith" required>
+              <label for="contact-name" style="display:block; font-weight:600; margin-bottom:0.4rem; font-size:0.9rem;">Your Name *</label>
+              <input type="text" id="contact-name" name="name" class="form-input" placeholder="e.g. John Smith" required>
             </div>
 
             <div>
-              <label style="display:block; font-weight:600; margin-bottom:0.4rem; font-size:0.9rem;">Email Address
+              <label for="contact-email" style="display:block; font-weight:600; margin-bottom:0.4rem; font-size:0.9rem;">Email Address
                 *</label>
-              <input type="email" name="Email" class="form-input" placeholder="john@example.com" required>
+              <input type="email" id="contact-email" name="email" class="form-input" placeholder="john@example.com" required>
             </div>
 
             <div>
-              <label style="display:block; font-weight:600; margin-bottom:0.4rem; font-size:0.9rem;">Phone
+              <label for="contact-phone" style="display:block; font-weight:600; margin-bottom:0.4rem; font-size:0.9rem;">Phone
                 Number</label>
-              <input type="tel" name="Phone" class="form-input" placeholder="(712) 555-0199">
+              <input type="tel" id="contact-phone" name="phone" class="form-input" placeholder="(712) 555-0199">
             </div>
 
             <div>
-              <label style="display:block; font-weight:600; margin-bottom:0.4rem; font-size:0.9rem;">Message *</label>
-              <textarea name="Message" class="form-textarea" rows="4" placeholder="Type your message here..."
+              <label for="contact-message" style="display:block; font-weight:600; margin-bottom:0.4rem; font-size:0.9rem;">Message *</label>
+              <textarea id="contact-message" name="message" class="form-textarea" rows="4" placeholder="Type your message here..."
                 required></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary" style="margin-top: 0.5rem; width: 100%;">
-              <i data-lucide="send"></i> Send
+            <!-- Web3Forms Built-in hCaptcha Anti-Spam Widget -->
+            <div class="h-captcha" data-captcha="true"></div>
+
+            <div id="form-status" class="form-status" aria-live="polite" hidden></div>
+
+            <button type="submit" id="contact-submit-btn" class="btn btn-primary" style="margin-top: 0.5rem; width: 100%;">
+              <i data-lucide="send"></i> Send Message
             </button>
           </form>
         </div>
@@ -567,8 +572,7 @@
             <li>Carson, IA 51525</li>
             <!-- Bot-Protected Phone List Item -->
             <li class="bot-protected-phone-item" data-p1="712" data-p2="566" data-p3="2054"></li>
-            <!-- Bot-Protected Email List Item -->
-            <li class="bot-protected-email-item" data-e1="chris" data-e2="carsonfeeders.com"></li>
+            <li><a href="#contact">Send a Message</a></li>
           </ul>
         </div>
 
@@ -590,6 +594,9 @@
       </div>
     </div>
   </footer>
+
+  <!-- Web3Forms hCaptcha Script -->
+  <script src="https://web3forms.com/client/script.js" async defer></script>
 
   <!-- JavaScript -->
   <script src="./main.js"></script>

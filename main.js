@@ -8,8 +8,9 @@ document.addEventListener('DOMContentLoaded', () => {
     lucide.createIcons();
   }
 
-  // 0. Bot & Spam Protection: Dynamically assemble phone numbers & emails on client render
-  // Spam harvesting bots parsing raw HTML source code will NOT see any phone numbers, email strings, or mailto: / tel: links!
+  // 0. Bot & Spam Protection: Dynamically assemble phone numbers on client render
+  // Spam harvesting bots parsing raw HTML source code will NOT see any phone numbers or tel: links!
+  const pageLoadTime = Date.now();
   
   // Phone decoders
   document.querySelectorAll('.bot-protected-phone').forEach(el => {
@@ -33,57 +34,80 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Email decoders
-  document.querySelectorAll('.bot-protected-email').forEach(el => {
-    const e1 = el.dataset.e1, e2 = el.dataset.e2;
-    if (e1 && e2) {
-      el.innerHTML = `<i data-lucide="mail" size="14"></i> <a href="mailto:${e1}@${e2}" style="color:inherit;">${e1}@${e2}</a>`;
-    }
-  });
-
-  document.querySelectorAll('.bot-protected-email-link').forEach(el => {
-    const e1 = el.dataset.e1, e2 = el.dataset.e2;
-    if (e1 && e2) {
-      el.innerHTML = `<a href="mailto:${e1}@${e2}">${e1}@${e2}</a>`;
-    }
-  });
-
-  document.querySelectorAll('.bot-protected-email-item').forEach(el => {
-    const e1 = el.dataset.e1, e2 = el.dataset.e2;
-    if (e1 && e2) {
-      el.innerHTML = `<a href="mailto:${e1}@${e2}">${e1}@${e2}</a>`;
-    }
-  });
-
-  document.querySelectorAll('.bot-protected-email-text').forEach(el => {
-    const e1 = el.dataset.e1, e2 = el.dataset.e2;
-    if (e1 && e2) {
-      el.innerHTML = `${e1}@${e2}`;
-    }
-  });
-
-  document.querySelectorAll('.bot-protected-email-strong').forEach(el => {
-    const e1 = el.dataset.e1, e2 = el.dataset.e2;
-    if (e1 && e2) {
-      el.innerHTML = `<strong>${e1}@${e2}</strong>`;
-    }
-  });
-
-  // Contact form action dynamic assembly & Honeypot trap check
+  // Contact form submission via Web3Forms with Honeypot, timing check, and hCaptcha validation
   const contactForm = document.getElementById('contact-form');
-  if (contactForm) {
-    const e1 = contactForm.dataset.e1, e2 = contactForm.dataset.e2;
-    if (e1 && e2) {
-      contactForm.action = `mailto:${e1}@${e2}`;
-    }
+  const formStatus = document.getElementById('form-status');
+  const submitBtn = document.getElementById('contact-submit-btn');
 
-    contactForm.addEventListener('submit', (e) => {
+  function showFormStatus(type, message) {
+    if (!formStatus) return;
+    formStatus.textContent = message;
+    formStatus.className = `form-status ${type}`;
+    formStatus.hidden = false;
+  }
+
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
       const hpInput = document.getElementById('hp-check');
-      // If honeypot input is filled out, it's an automated spam bot! Block submission.
-      if (hpInput && hpInput.value !== '') {
-        e.preventDefault();
+      // If honeypot checkbox is checked, it's an automated spam bot! Block submission.
+      if (hpInput && hpInput.checked) {
         console.warn('Bot submission blocked via Honeypot trap.');
-        return false;
+        return;
+      }
+
+      // Block instant bot submissions (< 2 seconds after page load)
+      if (Date.now() - pageLoadTime < 2000) {
+        showFormStatus('error', 'Please wait a moment before submitting the form.');
+        return;
+      }
+
+      const formData = new FormData(contactForm);
+      const accessKey = formData.get('access_key');
+      if (!accessKey || accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+        showFormStatus('error', 'Contact form is not configured yet (missing Web3Forms access key). Please call (712) 566-2054.');
+        return;
+      }
+
+      const hCaptchaResponse = contactForm.querySelector('textarea[name="h-captcha-response"]');
+      if (hCaptchaResponse && !hCaptchaResponse.value) {
+        showFormStatus('error', 'Please complete the captcha verification before sending.');
+        return;
+      }
+
+      const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+      }
+      if (formStatus) {
+        formStatus.hidden = true;
+      }
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData
+        });
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+          showFormStatus('success', 'Thank you! Your message has been sent to Carson Feeders. We will get back to you soon.');
+          contactForm.reset();
+          if (window.hcaptcha) {
+            window.hcaptcha.reset();
+          }
+        } else {
+          showFormStatus('error', result.message || 'Unable to send message right now. Please try again or call (712) 566-2054.');
+        }
+      } catch (err) {
+        showFormStatus('error', 'Network error while sending your message. Please try again or call (712) 566-2054.');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHtml;
+        }
       }
     });
   }

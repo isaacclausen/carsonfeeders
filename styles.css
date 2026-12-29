@@ -1026,6 +1026,30 @@ body.is-scrolled .hero-logo-wrapper {
   box-shadow: 0 0 0 3px rgba(212, 163, 89, 0.2);
 }
 
+.form-status {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.form-status.success {
+  background: rgba(46, 125, 50, 0.2);
+  border: 1px solid rgba(102, 187, 106, 0.5);
+  color: #c8e6c9;
+}
+
+.form-status.error {
+  background: rgba(198, 40, 40, 0.2);
+  border: 1px solid rgba(239, 83, 80, 0.5);
+  color: #ffcdd2;
+}
+
+.contact-form button[disabled] {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
 /* Footer & Cute Peeking Cow Greeting */
 footer {
   background: #0a0402;
